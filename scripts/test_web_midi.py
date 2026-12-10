@@ -18,7 +18,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(50)
     assert 'MIDI' in page.locator('#connectionTitle').inner_text()
     page.locator('.tab[data-t="pedalboard"]').click()
-    page.locator('.out').last.select_option('fake-out')
+    page.locator('.out:visible').select_option('fake-out')
     page.locator('.pre').first.click()
     page.wait_for_timeout(50)
     sent = page.evaluate('window.__sent')
@@ -28,6 +28,23 @@ with sync_playwright() as p:
     page.wait_for_timeout(50)
     sent = page.evaluate('window.__sent')
     assert any(x[0] == 0xB0 and x[1] == 49 and x[2] == 127 for x in sent), sent
+    page.locator('.tab[data-t="guitar"]').click()
+    page.locator('.out:visible').select_option('fake-out')
+    page.locator('.fx').filter(has_text='Overdrive').click()
+    page.wait_for_timeout(50)
+    sent = page.evaluate('window.__sent')
+    assert any(x[0] == 0xB0 and x[1] == 90 and x[2] == 127 for x in sent), sent
+    page.locator('.tab[data-t="keyboard"]').click()
+    page.locator('.out:visible').select_option('fake-out')
+    page.locator('.sustain-latch').click()
+    page.wait_for_timeout(50)
+    sent = page.evaluate('window.__sent')
+    assert any(x[0] == 0xB0 and x[1] == 64 and x[2] == 127 for x in sent), sent
+    page.locator('.sustain-test').click()
+    page.wait_for_timeout(800)
+    sent = page.evaluate('window.__sent')
+    assert any(x[0] == 0x90 and x[1] == 60 and x[2] == 100 for x in sent), sent
+    assert any(x[0] == 0x80 and x[1] == 60 and x[2] == 0 for x in sent), sent
     midi_flow = {'profile_count': profile_count, 'sent_messages': len(sent)}
     page.close()
 
@@ -43,4 +60,4 @@ with sync_playwright() as p:
     assert no_midi.locator('.out').last.locator('option').filter(has_text='MIDI Simulator').count() == 1
     no_midi.close()
     browser.close()
-    print({'ok': True, 'checks': ['profiles', 'permission-flow', 'program-change', 'footswitch-cc', 'unsupported-browser-simulator'], **midi_flow})
+    print({'ok': True, 'checks': ['profiles', 'permission-flow', 'program-change', 'footswitch-cc', 'guitar-overdrive-cc', 'keyboard-sustain-test', 'unsupported-browser-simulator'], **midi_flow})

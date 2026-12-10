@@ -67,7 +67,7 @@ function montarTela(tipo) {
   $('#screens').append(s);
   const out = () => s.querySelector('.out').value;
   const canal = () => +s.querySelector('.ch').value || 1;
-  const tela = telas[tipo] = { s, tipo, cor: t.cor, out, canal };
+  telas[tipo] = { s, tipo, cor: t.cor, out, canal };
   const draw = () => {
     const p = perfis.find(x => x.id === s.querySelector('.prof').value);
     if (!p) return;
@@ -79,16 +79,12 @@ function montarTela(tipo) {
       const chave = `cc:${p.id}:${k.label}`; k.cc = guarda.ler(chave) ?? k.cc;
       knob(knobs, k, v => { nivel(v); sendCC(out, canal(), k.cc, v, log); }, cc => guarda.gravar(chave, cc));
     }
-    if (tipo === 'keyboard') {
-      const box = document.createElement('div'); box.className = 'panel'; box.innerHTML = '<div class="section-title"><h2>Teclado de teste</h2><span class="badge">NOTE ON/OFF</span></div>';
-      piano(box, (n, on) => { sendNote(out(), canal(), n, on); log('Nota', `${n} ${on ? 'liga' : 'solta'}`); });
-      const snd = document.createElement('div'); snd.className = 'snd'; snd.innerHTML = '<button class="btn" aria-label="Som anterior">−</button><span>Som 1</span><button class="btn" aria-label="Próximo som">+</button>';
-      let n = 0; const [menos, , mais] = [...snd.children]; const troca = d => { n = Math.max(0, Math.min(127, n + d)); snd.children[1].textContent = `Som ${n + 1}`; sendPC(out(), canal(), n); log('Preset', n + 1); }; menos.onclick = () => troca(-1); mais.onclick = () => troca(1); box.append(snd); extra.append(box);
-    }
+    if (tipo === 'keyboard') montarTeclado(extra, out, canal);
+    if (tipo === 'guitar') montarEfeitos(extra, p, out, canal);
     if (tipo === 'pedalboard') montarPedaleira(extra, p, out, canal);
   };
   criarPainelConexao(s, tipo, perfis.find(x => x.type === tipo) ?? {}, out, canal);
-  const prof = s.querySelector('.prof'), ch = s.querySelector('.ch'), outSelect = s.querySelector('.out');
+  const prof = s.querySelector('.prof'), ch = s.querySelector('.ch');
   const lista = perfis.filter(p => p.type === tipo);
   for (let i = 1; i <= 16; i++) ch.add(new Option(`Canal ${i}`, i));
   for (const marca of [...new Set(lista.map(p => p.brand))]) { const g = document.createElement('optgroup'); g.label = marca; lista.filter(p => p.brand === marca).forEach(p => g.append(new Option(p.model, p.id))); prof.append(g); }
@@ -98,6 +94,37 @@ function montarTela(tipo) {
   s.querySelector('.help').onclick = () => $('#helpDialog').showModal();
   s.querySelector('.refresh').onclick = atualizarSaidas;
   draw();
+}
+
+function montarTeclado(extra, out, canal) {
+  const sustain = document.createElement('div');
+  sustain.className = 'panel sustain-panel';
+  sustain.innerHTML = '<div class="section-title"><h2>Sustain MIDI</h2><span class="badge">CC 64</span></div><div class="sustain-actions"><button class="btn sustain-hold" type="button">Sustain momentâneo</button><button class="btn sustain-latch" type="button">Modo trava</button></div><p class="hint">Segure para manter as notas; use o modo trava para alternar sem pressionar.</p><button class="btn sustain-test" type="button">Testar MIDI</button>';
+  const sustainValue = value => sendCC(out, canal(), 64, value, log);
+  const hold = sustain.querySelector('.sustain-hold');
+  hold.onpointerdown = e => { e.preventDefault(); hold.classList.add('on'); sustainValue(127); };
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(event => hold.addEventListener(event, () => { if (!hold.classList.contains('on')) return; hold.classList.remove('on'); sustainValue(0); }));
+  const latch = sustain.querySelector('.sustain-latch');
+  latch.onclick = () => { const on = latch.classList.toggle('on'); sustainValue(on ? 127 : 0); };
+  sustain.querySelector('.sustain-test').onclick = () => { sustainValue(127); sendNote(out(), canal(), 60, true); log('Teste MIDI', 'Nota 60 + sustain'); setTimeout(() => { sendNote(out(), canal(), 60, false); sustainValue(0); log('Teste MIDI', 'Nota 60 solta'); }, 650); };
+  extra.append(sustain);
+  const box = document.createElement('div'); box.className = 'panel'; box.innerHTML = '<div class="section-title"><h2>Teclado de teste</h2><span class="badge">NOTE ON/OFF</span></div>';
+  piano(box, (n, on) => { sendNote(out(), canal(), n, on); log('Nota', `${n} ${on ? 'liga' : 'solta'}`); });
+  const snd = document.createElement('div'); snd.className = 'snd'; snd.innerHTML = '<button class="btn" aria-label="Som anterior">−</button><span>Som 1</span><button class="btn" aria-label="Próximo som">+</button>';
+  let n = 0; const [menos, , mais] = [...snd.children]; const troca = d => { n = Math.max(0, Math.min(127, n + d)); snd.children[1].textContent = `Som ${n + 1}`; sendPC(out(), canal(), n); log('Preset', n + 1); }; menos.onclick = () => troca(-1); mais.onclick = () => troca(1); box.append(snd); extra.append(box);
+}
+
+function montarEfeitos(extra, p, out, canal) {
+  const efeitos = p.effects ?? p.toggles ?? [];
+  if (!efeitos.length) return;
+  const box = document.createElement('div'); box.className = 'panel effects-panel';
+  box.innerHTML = '<div class="section-title"><h2>Efeitos de saída</h2><span class="badge">CC EDITÁVEL</span></div><div class="effects"></div>';
+  for (const efeito of efeitos) {
+    const b = document.createElement('button'); b.className = 'fx'; b.type = 'button'; b.innerHTML = `<i></i><span>${efeito.label}</span><small>CC ${efeito.cc}</small>`;
+    b.onclick = () => { const on = b.classList.toggle('on'); sendCC(out, canal(), efeito.cc, on ? 127 : 0, log); };
+    box.querySelector('.effects').append(b);
+  }
+  extra.append(box);
 }
 
 function montarPedaleira(extra, p, out, canal) {
