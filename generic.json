@@ -1,0 +1,38 @@
+[
+  {
+    "id": "generic-keyboard", "brand": "Genérico", "model": "Teclado", "type": "keyboard", "verified": false,
+    "notes": "Usa os números CC padrão do MIDI. O teclado pode ignorar alguns.",
+    "knobs": [
+      { "label": "Volume", "cc": 7, "default": 100 }, { "label": "Brilho", "cc": 74, "default": 64 },
+      { "label": "Reverb", "cc": 91, "default": 40 }, { "label": "Coro", "cc": 93, "default": 0 },
+      { "label": "Modulação", "cc": 1, "default": 0 }, { "label": "Expressão", "cc": 11, "default": 127 }
+    ]
+  },
+  {
+    "id": "generic-guitar", "brand": "Genérico", "model": "Guitarra ou violão (via processador)", "type": "guitar", "verified": false,
+    "notes": "Guitarra e violão comuns não enviam MIDI: estes controles atuam no processador ou na pedaleira ligados a eles. Os CCs de efeitos são editáveis e podem variar por fabricante.",
+    "knobs": [
+      { "label": "Ganho", "cc": 80, "default": 64 }, { "label": "Grave", "cc": 85, "default": 64 },
+      { "label": "Médio", "cc": 86, "default": 64 }, { "label": "Agudo", "cc": 87, "default": 64 },
+      { "label": "Presença", "cc": 88, "default": 64 }, { "label": "Volume", "cc": 7, "default": 100 }
+    ],
+    "effects": [
+      { "label": "Overdrive", "cc": 90 }, { "label": "Compressor", "cc": 91 },
+      { "label": "Delay", "cc": 92 }, { "label": "Reverb", "cc": 93 }
+    ]
+  },
+  {
+    "id": "generic-pedalboard", "brand": "Genérico", "model": "Pedaleira digital", "type": "pedalboard", "verified": false,
+    "notes": "Números CC de efeitos não são padronizados: ajuste conforme o manual.",
+    "presets": 8,
+    "knobs": [
+      { "label": "Drive", "cc": 81, "default": 0 }, { "label": "Modulação", "cc": 82, "default": 0 },
+      { "label": "Delay", "cc": 83, "default": 0 }, { "label": "Reverb", "cc": 84, "default": 0 },
+      { "label": "Volume", "cc": 7, "default": 100 }, { "label": "Expressão", "cc": 11, "default": 64 }
+    ],
+    "toggles": [
+      { "label": "Drive", "cc": 90 }, { "label": "Modulação", "cc": 91 },
+      { "label": "Delay", "cc": 92 }, { "label": "Reverb", "cc": 93 }
+    ]
+  }
+]

@@ -1,0 +1,447 @@
+[
+ {
+  "id": "line-6-hx-stomp",
+  "extends": "generic-pedalboard",
+  "brand": "Line 6",
+  "model": "HX Stomp",
+  "type": "pedalboard",
+  "verified": true,
+  "connection": [
+   "usb"
+  ],
+  "sources": [
+   "https://helixhelp.netlify.app/tips-and-guides/universal/midi"
+  ],
+  "notes": "Presets por Program Change (canal 1 por padrão). Delay, reverb e outros parâmetros não têm CC fixo: associe cada um a um CC no próprio aparelho (Controller Assign) e use o botão de editar números CC.",
+  "presets": 8,
+  "knobs": [
+   {
+    "label": "EXP 1",
+    "cc": 1,
+    "default": 0
+   },
+   {
+    "label": "EXP 2",
+    "cc": 2,
+    "default": 0
+   }
+  ],
+  "toggles": [
+   {
+    "label": "Afinador",
+    "cc": 68
+   }
+  ],
+  "actions": [
+   {
+    "label": "FS1",
+    "cc": 49,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS2",
+    "cc": 50,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS3",
+    "cc": 51,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS4",
+    "cc": 52,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS5",
+    "cc": 53,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "Snapshot 1",
+    "cc": 69,
+    "value": 0
+   },
+   {
+    "label": "Snapshot 2",
+    "cc": 69,
+    "value": 1
+   },
+   {
+    "label": "Snapshot 3",
+    "cc": 69,
+    "value": 2
+   },
+   {
+    "label": "Tap tempo",
+    "cc": 64,
+    "value": 127
+   },
+   {
+    "label": "Preset -",
+    "cc": 72,
+    "value": 0
+   },
+   {
+    "label": "Preset +",
+    "cc": 72,
+    "value": 127
+   }
+  ]
+ },
+ {
+  "id": "line-6-hx-stomp-xl",
+  "extends": "generic-pedalboard",
+  "brand": "Line 6",
+  "model": "HX Stomp XL",
+  "type": "pedalboard",
+  "verified": true,
+  "connection": [
+   "usb"
+  ],
+  "sources": [
+   "https://helixhelp.netlify.app/tips-and-guides/universal/midi"
+  ],
+  "notes": "Presets por Program Change (canal 1 por padrão). Delay, reverb e outros parâmetros não têm CC fixo: associe cada um a um CC no próprio aparelho (Controller Assign) e use o botão de editar números CC.",
+  "presets": 8,
+  "knobs": [
+   {
+    "label": "EXP 1",
+    "cc": 1,
+    "default": 0
+   },
+   {
+    "label": "EXP 2",
+    "cc": 2,
+    "default": 0
+   }
+  ],
+  "toggles": [
+   {
+    "label": "Afinador",
+    "cc": 68
+   }
+  ],
+  "actions": [
+   {
+    "label": "FS1",
+    "cc": 49,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS2",
+    "cc": 50,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS3",
+    "cc": 51,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS4",
+    "cc": 52,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS5",
+    "cc": 53,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS6",
+    "cc": 54,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS7",
+    "cc": 55,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS8",
+    "cc": 56,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "Snapshot 1",
+    "cc": 69,
+    "value": 0
+   },
+   {
+    "label": "Snapshot 2",
+    "cc": 69,
+    "value": 1
+   },
+   {
+    "label": "Snapshot 3",
+    "cc": 69,
+    "value": 2
+   },
+   {
+    "label": "Tap tempo",
+    "cc": 64,
+    "value": 127
+   },
+   {
+    "label": "Preset -",
+    "cc": 72,
+    "value": 0
+   },
+   {
+    "label": "Preset +",
+    "cc": 72,
+    "value": 127
+   }
+  ]
+ },
+ {
+  "id": "line-6-hx-effects",
+  "extends": "generic-pedalboard",
+  "brand": "Line 6",
+  "model": "HX Effects",
+  "type": "pedalboard",
+  "verified": true,
+  "connection": [
+   "usb",
+   "din"
+  ],
+  "sources": [
+   "https://helixhelp.netlify.app/tips-and-guides/universal/midi"
+  ],
+  "notes": "Presets por Program Change (canal 1 por padrão). Delay, reverb e outros parâmetros não têm CC fixo: associe cada um a um CC no próprio aparelho (Controller Assign) e use o botão de editar números CC.",
+  "presets": 8,
+  "knobs": [
+   {
+    "label": "EXP 1",
+    "cc": 1,
+    "default": 0
+   },
+   {
+    "label": "EXP 2",
+    "cc": 2,
+    "default": 0
+   }
+  ],
+  "toggles": [
+   {
+    "label": "Afinador",
+    "cc": 68
+   }
+  ],
+  "actions": [
+   {
+    "label": "FS1",
+    "cc": 49,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS2",
+    "cc": 50,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS3",
+    "cc": 51,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS4",
+    "cc": 52,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS5",
+    "cc": 53,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS6",
+    "cc": 54,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "Snapshot 1",
+    "cc": 69,
+    "value": 0
+   },
+   {
+    "label": "Snapshot 2",
+    "cc": 69,
+    "value": 1
+   },
+   {
+    "label": "Snapshot 3",
+    "cc": 69,
+    "value": 2
+   },
+   {
+    "label": "Snapshot 4",
+    "cc": 69,
+    "value": 3
+   },
+   {
+    "label": "Tap tempo",
+    "cc": 64,
+    "value": 127
+   },
+   {
+    "label": "Preset -",
+    "cc": 72,
+    "value": 0
+   },
+   {
+    "label": "Preset +",
+    "cc": 72,
+    "value": 127
+   }
+  ]
+ },
+ {
+  "id": "line-6-helix-floor-rack-lt",
+  "extends": "generic-pedalboard",
+  "brand": "Line 6",
+  "model": "Helix (Floor, Rack, LT)",
+  "type": "pedalboard",
+  "verified": true,
+  "connection": [
+   "usb",
+   "din"
+  ],
+  "sources": [
+   "https://helixhelp.netlify.app/tips-and-guides/universal/midi"
+  ],
+  "notes": "Presets por Program Change (canal 1 por padrão). Delay, reverb e outros parâmetros não têm CC fixo: associe cada um a um CC no próprio aparelho (Controller Assign) e use o botão de editar números CC.",
+  "presets": 8,
+  "knobs": [
+   {
+    "label": "EXP 1",
+    "cc": 1,
+    "default": 0
+   },
+   {
+    "label": "EXP 2",
+    "cc": 2,
+    "default": 0
+   },
+   {
+    "label": "EXP 3",
+    "cc": 3,
+    "default": 0
+   }
+  ],
+  "toggles": [
+   {
+    "label": "Afinador",
+    "cc": 68
+   }
+  ],
+  "actions": [
+   {
+    "label": "FS1",
+    "cc": 49,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS2",
+    "cc": 50,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS3",
+    "cc": 51,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS4",
+    "cc": 52,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "FS5",
+    "cc": 53,
+    "value": 127,
+    "release": 0
+   },
+   {
+    "label": "Snapshot 1",
+    "cc": 69,
+    "value": 0
+   },
+   {
+    "label": "Snapshot 2",
+    "cc": 69,
+    "value": 1
+   },
+   {
+    "label": "Snapshot 3",
+    "cc": 69,
+    "value": 2
+   },
+   {
+    "label": "Snapshot 4",
+    "cc": 69,
+    "value": 3
+   },
+   {
+    "label": "Snapshot 5",
+    "cc": 69,
+    "value": 4
+   },
+   {
+    "label": "Snapshot 6",
+    "cc": 69,
+    "value": 5
+   },
+   {
+    "label": "Snapshot 7",
+    "cc": 69,
+    "value": 6
+   },
+   {
+    "label": "Snapshot 8",
+    "cc": 69,
+    "value": 7
+   },
+   {
+    "label": "Tap tempo",
+    "cc": 64,
+    "value": 127
+   },
+   {
+    "label": "Preset -",
+    "cc": 72,
+    "value": 0
+   },
+   {
+    "label": "Preset +",
+    "cc": 72,
+    "value": 127
+   }
+  ]
+ }
+]
