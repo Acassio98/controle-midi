@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Controle MIDI — Modo palco</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="Controle teclados, processadores e pedaleiras por MIDI no navegador.">
+<meta http-equiv="Permissions-Policy" content="midi=(self)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hd"><div><h1>CONTROLE MIDI</h1><p class="sub">Modo palco · comandos rápidos e leitura clara</p></div><div class="meter" id="meter" aria-label="Nível do último comando"></div></header>
+  <section class="connection" aria-live="polite">
+    <div class="connection-copy"><span class="status-dot" id="statusDot"></span><div><strong id="connectionTitle">Pronto para conectar</strong><span id="status">Chrome Android, Chrome ou Edge no computador</span></div></div>
+    <button class="btn main" id="conn">Conectar MIDI</button>
+  </section>
+  <p class="diagnostic" id="diagnostic"></p>
+  <main id="screens"></main>
+</div>
+<nav class="nav" id="nav" role="tablist" aria-label="Equipamentos"></nav>
+<dialog id="helpDialog"><form method="dialog"><h2>Como conectar</h2><ol><li>Use Chrome no Android ou Chrome/Edge no computador.</li><li>Abra o site pelo endereço HTTPS do GitHub Pages.</li><li>Conecte o equipamento por USB OTG ou Bluetooth MIDI.</li><li>Toque em <b>Conectar MIDI</b> e aceite a permissão.</li></ol><p>No iPhone, o Safari não fornece Web MIDI. Use o app Flutter ou outro dispositivo compatível.</p><button class="btn">Entendi</button></form></dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

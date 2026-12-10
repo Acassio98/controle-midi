@@ -1,0 +1,16 @@
+name: controle_midi
+description: Controle MIDI de teclado, guitarra e pedaleira.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_midi_command: any
+  flutter_midi_command_ble: any
+
+flutter:
+  uses-material-design: true
