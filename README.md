@@ -43,8 +43,9 @@ python scripts/test_web_midi.py
 ## Publicar no GitHub (site online)
 
 1. Crie o repositório e envie o código (`git init`, `git add .`, `git commit`, `git push`).
-2. No GitHub: **Settings > Pages > Source: GitHub Actions**.
-3. A cada envio para `main`, o fluxo valida os perfis e publica a pasta `web/`.
+2. No GitHub: **Settings > Pages**.
+3. Prefira **Source: GitHub Actions** quando a conta tiver runners disponíveis. Como alternativa, selecione **Deploy from a branch**, branch `gh-pages` e pasta `/ (root)`.
+4. A branch `gh-pages` deste projeto já contém a aplicação web na raiz para esse modo alternativo.
 
 Depois de mudar arquivos do site, aumente `V` em `web/sw.js` para o cache offline atualizar. A versão atual usa `controle-midi-v2`.
 
