@@ -55,6 +55,8 @@ export function piano(host, onNote) {
   const brancas = [60, 62, 64, 65, 67, 69, 71, 72], pretas = { 61: 0, 63: 1, 66: 3, 68: 4, 70: 5 }, w = 100 / brancas.length;
   const p = document.createElement('div');
   p.className = 'piano';
+  let latch = false;
+  const teclas = [];
   const tecla = (n, left, width, cls) => {
     const k = document.createElement('button');
     k.className = cls;
@@ -62,13 +64,20 @@ export function piano(host, onNote) {
     k.style.left = left + '%';
     k.style.width = width + '%';
     let on = false;
-    const liga = e => { e.preventDefault(); if (on) return; k.setPointerCapture?.(e.pointerId); on = true; k.classList.add('on'); onNote(n, true); };
-    const desliga = () => { if (!on) return; on = false; k.classList.remove('on'); onNote(n, false); };
+    const liga = e => {
+      e.preventDefault();
+      if (latch) { on = !on; k.classList.toggle('on', on); onNote(n, on); return; }
+      if (on) return;
+      k.setPointerCapture?.(e.pointerId); on = true; k.classList.add('on'); onNote(n, true);
+    };
+    const desliga = () => { if (latch || !on) return; on = false; k.classList.remove('on'); onNote(n, false); };
     k.addEventListener('pointerdown', liga);
     ['pointerup', 'pointercancel'].forEach(t => k.addEventListener(t, desliga));
+    teclas.push({ release: desliga });
     p.append(k);
   };
   brancas.forEach((n, i) => tecla(n, i * w, w, 'wk'));
   Object.entries(pretas).forEach(([n, i]) => tecla(+n, (i + 1) * w - w * .3, w * .6, 'bk'));
   host.append(p);
+  return { setLatch(on) { latch = on; if (!on) teclas.forEach(t => t.release()); } };
 }

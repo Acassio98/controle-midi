@@ -54,6 +54,10 @@ with sync_playwright() as p:
     sent = page.evaluate('window.__sent')
     assert any(x == [0x90, 60, 100] for x in sent), sent
     assert not any(x == [0x80, 60, 0] for x in sent), sent
+    page.locator('.wk').first.click()
+    page.wait_for_timeout(50)
+    sent = page.evaluate('window.__sent')
+    assert any(x == [0x80, 60, 0] for x in sent), sent
     page.locator('.sustain-latch').click()
     page.wait_for_timeout(50)
     sent = page.evaluate('window.__sent')
