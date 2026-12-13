@@ -1,4 +1,4 @@
-import { midi, sendCC, sendPC, sendNote } from './midi.js';
+import { midi, sendCC, sendPC, sendProgram, sendNote } from './midi.js';
 import { knob, piano, createMeter } from './ui.js';
 
 const $ = s => document.querySelector(s);
@@ -102,16 +102,16 @@ function montarTeclado(extra, out, canal) {
   sustain.innerHTML = '<div class="section-title"><h2>Sustain MIDI</h2><span class="badge">CC 64</span></div><div class="sustain-actions"><button class="btn sustain-hold" type="button">Sustain momentâneo</button><button class="btn sustain-latch" type="button">Modo trava</button></div><p class="hint">Segure para manter as notas; use o modo trava para alternar sem pressionar.</p><button class="btn sustain-test" type="button">Testar MIDI</button>';
   const sustainValue = value => sendCC(out, canal(), 64, value, log);
   const hold = sustain.querySelector('.sustain-hold');
-  hold.onpointerdown = e => { e.preventDefault(); hold.classList.add('on'); sustainValue(127); };
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(event => hold.addEventListener(event, () => { if (!hold.classList.contains('on')) return; hold.classList.remove('on'); sustainValue(0); }));
+  hold.onpointerdown = e => { e.preventDefault(); hold.setPointerCapture?.(e.pointerId); hold.classList.add('on'); sustainValue(127); };
+  ['pointerup', 'pointercancel'].forEach(event => hold.addEventListener(event, () => { if (!hold.classList.contains('on')) return; hold.classList.remove('on'); sustainValue(0); }));
   const latch = sustain.querySelector('.sustain-latch');
   latch.onclick = () => { const on = latch.classList.toggle('on'); sustainValue(on ? 127 : 0); };
   sustain.querySelector('.sustain-test').onclick = () => { sustainValue(127); sendNote(out(), canal(), 60, true); log('Teste MIDI', 'Nota 60 + sustain'); setTimeout(() => { sendNote(out(), canal(), 60, false); sustainValue(0); log('Teste MIDI', 'Nota 60 solta'); }, 650); };
   extra.append(sustain);
-  const box = document.createElement('div'); box.className = 'panel'; box.innerHTML = '<div class="section-title"><h2>Teclado de teste</h2><span class="badge">NOTE ON/OFF</span></div>';
+  const box = document.createElement('div'); box.className = 'panel'; box.innerHTML = '<div class="section-title"><h2>Teclado de teste</h2><span class="badge">NOTE ON/OFF</span></div><div class="bank-row"><label>Banco MSB (CC 0)<input class="bank-msb" type="number" min="0" max="127" value="0"></label><label>Banco LSB (CC 32)<input class="bank-lsb" type="number" min="0" max="127" value="0"></label></div>';
   piano(box, (n, on) => { sendNote(out(), canal(), n, on); log('Nota', `${n} ${on ? 'liga' : 'solta'}`); });
   const snd = document.createElement('div'); snd.className = 'snd'; snd.innerHTML = '<button class="btn" aria-label="Som anterior">−</button><span>Som 1</span><button class="btn" aria-label="Próximo som">+</button>';
-  let n = 0; const [menos, , mais] = [...snd.children]; const troca = d => { n = Math.max(0, Math.min(127, n + d)); snd.children[1].textContent = `Som ${n + 1}`; sendPC(out(), canal(), n); log('Preset', n + 1); }; menos.onclick = () => troca(-1); mais.onclick = () => troca(1); box.append(snd); extra.append(box);
+  let n = 0; const [menos, , mais] = [...snd.children]; const valor = sel => Math.max(0, Math.min(127, Math.round(+sel.value || 0))); const troca = d => { n = Math.max(0, Math.min(127, n + d)); snd.children[1].textContent = `Som ${n + 1}`; sendProgram(out(), canal(), n, valor(box.querySelector('.bank-msb')), valor(box.querySelector('.bank-lsb')), log); }; menos.onclick = () => troca(-1); mais.onclick = () => troca(1); box.append(snd); extra.append(box);
 }
 
 function montarEfeitos(extra, p, out, canal) {
@@ -139,7 +139,7 @@ function montarPedaleira(extra, p, out, canal) {
 }
 
 function atualizarSaidas() {
-  for (const t of Object.values(telas)) { const select = t.s.querySelector('.out'), atual = select.value; select.innerHTML = ''; select.add(new Option(midi.outputs().length ? 'Selecione um dispositivo' : 'Nenhum (simulação)', '')); midi.outputs().forEach(o => select.add(new Option(o.name, o.id))); if ([...select.options].some(o => o.value === atual)) select.value = atual; }
+  for (const t of Object.values(telas)) { const select = t.s.querySelector('.out'), atual = select.value; select.innerHTML = ''; select.add(new Option(midi.outputs().length ? 'Selecione um dispositivo' : 'Nenhum (simulação)', '')); midi.outputs().forEach(o => select.add(new Option(o.name, o.id))); if ([...select.options].some(o => o.value === atual)) select.value = atual; else if (midi.outputs().length === 1) select.value = midi.outputs()[0].id; }
   const count = midi.outputs().length;
   if (midi.simulated) setConnection('connected', 'Simulador MIDI ativo', 'Os comandos aparecem no histórico sem equipamento físico.');
   else if (count) setConnection('connected', 'MIDI disponível', `${count} saída(s) e ${midi.inputs().length} entrada(s) encontradas.`);

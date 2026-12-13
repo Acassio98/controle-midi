@@ -36,6 +36,15 @@ with sync_playwright() as p:
     assert any(x[0] == 0xB0 and x[1] == 90 and x[2] == 127 for x in sent), sent
     page.locator('.tab[data-t="keyboard"]').click()
     page.locator('.out:visible').select_option('fake-out')
+    assert page.locator('.out:visible').input_value() == 'fake-out'
+    page.locator('.bank-msb').fill('0')
+    page.locator('.bank-lsb').fill('1')
+    page.locator('[aria-label="Próximo som"]').click()
+    page.wait_for_timeout(50)
+    sent = page.evaluate('window.__sent')
+    assert any(x == [0xB0, 0, 0] for x in sent), sent
+    assert any(x == [0xB0, 32, 1] for x in sent), sent
+    assert any(x == [0xC0, 1] for x in sent), sent
     page.locator('.sustain-latch').click()
     page.wait_for_timeout(50)
     sent = page.evaluate('window.__sent')
@@ -60,4 +69,4 @@ with sync_playwright() as p:
     assert no_midi.locator('.out').last.locator('option').filter(has_text='MIDI Simulator').count() == 1
     no_midi.close()
     browser.close()
-    print({'ok': True, 'checks': ['profiles', 'permission-flow', 'program-change', 'footswitch-cc', 'guitar-overdrive-cc', 'keyboard-sustain-test', 'unsupported-browser-simulator'], **midi_flow})
+    print({'ok': True, 'checks': ['profiles', 'permission-flow', 'program-change', 'bank-select', 'footswitch-cc', 'guitar-overdrive-cc', 'keyboard-sustain-test', 'unsupported-browser-simulator'], **midi_flow})

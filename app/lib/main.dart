@@ -360,12 +360,18 @@ class PianoKeys extends StatefulWidget {
 class _PianoKeysState extends State<PianoKeys> {
   final down = <int>{};
   int sound = 0;
+  bool sustain = false;
   static const whites = [60, 62, 64, 65, 67, 69, 71, 72];
   static const blacks = {61: 0, 63: 1, 66: 3, 68: 4, 70: 5};
 
   void _press(int n, bool on) {
     setState(() => on ? down.add(n) : down.remove(n));
     widget.hub.note('teclado', n, on);
+  }
+
+  void _sustain(bool on) {
+    setState(() => sustain = on);
+    widget.hub.cc('teclado', 64, on ? 127 : 0);
   }
 
   Widget _key(int n, bool black) {
@@ -408,6 +414,20 @@ class _PianoKeysState extends State<PianoKeys> {
           IconButton(
               onPressed: () { setState(() => sound = math.min(127, sound + 1)); widget.hub.pc('teclado', sound); },
               icon: const Icon(Icons.add_circle_outline)),
+        ]),
+        const SizedBox(height: 8),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Listener(
+            onPointerDown: (_) => _sustain(true),
+            onPointerUp: (_) => _sustain(false),
+            onPointerCancel: (_) => _sustain(false),
+            child: FilledButton.tonal(onPressed: null, child: const Text('Sustain momentâneo')),
+          ),
+          const SizedBox(width: 8),
+          FilledButton.tonal(
+            onPressed: () => _sustain(!sustain),
+            child: Text(sustain ? 'Sustain ligado' : 'Sustain trava'),
+          ),
         ]),
       ]);
 }
