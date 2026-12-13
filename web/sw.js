@@ -1,5 +1,5 @@
 // Funciona offline depois do primeiro acesso. Rede primeiro, cache como reserva.
-const V = 'controle-midi-v3';
+const V = 'controle-midi-v4';
 const FILES = ['./', 'index.html', 'style.css', 'js/main.js', 'js/midi.js', 'js/ui.js',
   'profiles/index.json', 'profiles/generic.json', 'profiles/verified.json', 'profiles/models.json', 'manifest.webmanifest', 'icon.svg'];
 
