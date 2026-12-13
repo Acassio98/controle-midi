@@ -31,4 +31,13 @@ export function sendCC(getOut, ch, cc, value, log) {
   });
 }
 export const sendPC = (out, ch, n) => midi.send(out, [0xC0 | (ch - 1), Math.max(0, Math.min(127, n))]);
+export function sendProgram(out, ch, program, msb = 0, lsb = 0, log) {
+  const channel = 0xB0 | (ch - 1);
+  const pc = Math.max(0, Math.min(127, Math.round(program)));
+  const bankMsb = Math.max(0, Math.min(127, Math.round(msb)));
+  const bankLsb = Math.max(0, Math.min(127, Math.round(lsb)));
+  const ok = midi.send(out, [channel, 0, bankMsb]) && midi.send(out, [channel, 32, bankLsb]) && midi.send(out, [0xC0 | (ch - 1), pc]);
+  log?.(ok ? 'Enviado' : 'Simulado', `Banco ${bankMsb}/${bankLsb} · Program Change ${pc}`);
+  return ok;
+}
 export const sendNote = (out, ch, n, on) => midi.send(out, [(on ? 0x90 : 0x80) | (ch - 1), n, on ? 100 : 0]);

@@ -62,10 +62,10 @@ export function piano(host, onNote) {
     k.style.left = left + '%';
     k.style.width = width + '%';
     let on = false;
-    const liga = e => { e.preventDefault(); if (on) return; on = true; k.classList.add('on'); onNote(n, true); };
+    const liga = e => { e.preventDefault(); if (on) return; k.setPointerCapture?.(e.pointerId); on = true; k.classList.add('on'); onNote(n, true); };
     const desliga = () => { if (!on) return; on = false; k.classList.remove('on'); onNote(n, false); };
     k.addEventListener('pointerdown', liga);
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => k.addEventListener(t, desliga));
+    ['pointerup', 'pointercancel'].forEach(t => k.addEventListener(t, desliga));
     p.append(k);
   };
   brancas.forEach((n, i) => tecla(n, i * w, w, 'wk'));

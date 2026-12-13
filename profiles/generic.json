@@ -1,11 +1,14 @@
 [
   {
     "id": "generic-keyboard", "brand": "Genérico", "model": "Teclado", "type": "keyboard", "verified": false,
-    "notes": "Usa os números CC padrão do MIDI. O teclado pode ignorar alguns.",
+    "notes": "Usa os números CC padrão do MIDI. Em teclados Casio, confirme no manual quais CCs são aceitos pela porta USB; controles não suportados são ignorados pelo instrumento.",
     "knobs": [
       { "label": "Volume", "cc": 7, "default": 100 }, { "label": "Brilho", "cc": 74, "default": 64 },
       { "label": "Reverb", "cc": 91, "default": 40 }, { "label": "Coro", "cc": 93, "default": 0 },
-      { "label": "Modulação", "cc": 1, "default": 0 }, { "label": "Expressão", "cc": 11, "default": 127 }
+      { "label": "Modulação", "cc": 1, "default": 0 }, { "label": "Expressão", "cc": 11, "default": 127 },
+      { "label": "Panorama", "cc": 10, "default": 64 }, { "label": "Ataque", "cc": 73, "default": 64 },
+      { "label": "Liberação", "cc": 72, "default": 64 }, { "label": "Ressonância", "cc": 71, "default": 64 },
+      { "label": "Tremolo", "cc": 92, "default": 0 }
     ]
   },
   {
